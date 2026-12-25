@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go-version: ["1.22", "1.24"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+          cache: true
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test (race detector)
+        run: go test -race -count=1 ./...
+
+      - name: Test (CGO_ENABLED=0)
+        run: CGO_ENABLED=0 go test -count=1 ./...
+
+      - name: Build static binary
+        run: CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/cacheburn ./cmd/cacheburn
+
+      - name: Smoke test version and synthetic demo
+        run: |
+          ./bin/cacheburn version
+          ./bin/cacheburn demo --format json > /dev/null
+          ./bin/cacheburn demo --share > /dev/null
