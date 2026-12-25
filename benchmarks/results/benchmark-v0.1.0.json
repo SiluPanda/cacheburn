@@ -1,0 +1,60 @@
+{
+  "version": "v0.1.0",
+  "generated_at_utc": "2026-12-25T21:10:08Z",
+  "environment": {
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "cpu_count": 10,
+    "go_version": "go version go1.26.0 darwin/arm64"
+  },
+  "dataset": {
+    "synthetic": true,
+    "sessions": 500,
+    "turns": 50000,
+    "files": 500,
+    "total_size_mib": 16.06,
+    "agents": {
+      "claude_sessions": 250,
+      "codex_sessions": 150,
+      "opencode_sessions": 100
+    }
+  },
+  "scan_cli": {
+    "iterations": 15,
+    "p50_ms": 97.44,
+    "p95_ms": 101.54,
+    "mean_ms": 95.79,
+    "min_ms": 87.29,
+    "max_ms": 101.71,
+    "internal_parse_p50_ms": 77.89,
+    "sessions_per_sec_p50": 5131.1,
+    "turns_per_sec_p50": 513113.9,
+    "peak_rss_mib_median": 51.52,
+    "peak_rss_mib_max": 53.08,
+    "cache_hit_rate_pct": 87.97,
+    "avoidable_waste_usd": 1130.46,
+    "miss_events_detected": 4350
+  },
+  "demo_cli": {
+    "iterations": 10,
+    "p50_ms": 12.69,
+    "p95_ms": 13.73
+  },
+  "proxy_prefix_diff": {
+    "BenchmarkDiffPrefix16KB": {
+      "iterations": 11329,
+      "ns_per_op": 53649.0,
+      "us_per_diff": 53.65,
+      "bytes_per_op": 10357,
+      "allocs_per_op": 191
+    },
+    "BenchmarkDiffPrefix64KB": {
+      "iterations": 2418,
+      "ns_per_op": 249033.0,
+      "us_per_diff": 249.03,
+      "bytes_per_op": 10356,
+      "allocs_per_op": 191
+    }
+  }
+}
